@@ -1,4 +1,5 @@
 "use client";
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import PredictionBackground from "@/components/predict/prediction-background";
@@ -16,7 +17,7 @@ type ResultType = {
   };
 };
 
-export default function ResultPage() {
+function ResultContent() {
   const searchParams = useSearchParams();
   const data = searchParams.get("data");
 
@@ -41,7 +42,7 @@ export default function ResultPage() {
   }, [data]);
 
   return (
-    <PredictionBackground>
+    <>
       {loading ? (
         <div className="flex items-center justify-center min-h-[200px]">
           Loading...
@@ -57,6 +58,16 @@ export default function ResultPage() {
           No result available.
         </div>
       )}
+    </>
+  );
+}
+
+export default function ResultPage() {
+  return (
+    <PredictionBackground>
+      <Suspense fallback={<div className="flex items-center justify-center min-h-[200px]">Loading...</div>}>
+        <ResultContent />
+      </Suspense>
     </PredictionBackground>
   );
 }
